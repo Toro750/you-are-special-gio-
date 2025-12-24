@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Giovanna 🎄</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top,#355c7d,#1c1c2b 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* ❄️ Snow */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* 💎 Glass Card */
+.card{
+  width:90%;
+  max-width:420px;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  text-align:center;
+  animation:fadeUp 1s ease;
+  z-index:2;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.slide{display:none;}
+.slide.active{display:block;}
+
+h1{
+  font-size:26px;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.6;
+  opacity:0.95;
+}
+
+button{
+  margin-top:22px;
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ffcc70;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+/* 🌸 Flower */
+.flower-box{
+  margin-top:35px;
+  cursor:pointer;
+}
+
+.stem{
+  width:6px;
+  height:0;
+  background:#4caf50;
+  margin:0 auto;
+  border-radius:10px;
+  animation:growStem 1s forwards;
+}
+
+@keyframes growStem{
+  to{height:90px;}
+}
+
+.flower{
+  position:relative;
+  width:140px;
+  height:140px;
+  margin:0 auto;
+  opacity:0;
+  transform:scale(0.5);
+  transition:1s;
+}
+
+.bloom .flower{
+  opacity:1;
+  transform:scale(1);
+}
+
+.petal{
+  width:45px;
+  height:70px;
+  background:linear-gradient(#ff7eb3,#ff4d6d);
+  border-radius:50%;
+  position:absolute;
+  top:35px;
+  left:47px;
+  transform-origin:bottom center;
+}
+
+.p1{transform:rotate(0deg) translateY(-35px);}
+.p2{transform:rotate(60deg) translateY(-35px);}
+.p3{transform:rotate(120deg) translateY(-35px);}
+.p4{transform:rotate(180deg) translateY(-35px);}
+.p5{transform:rotate(240deg) translateY(-35px);}
+.p6{transform:rotate(300deg) translateY(-35px);}
+
+.center{
+  width:35px;
+  height:35px;
+  background:#ffd166;
+  border-radius:50%;
+  position:absolute;
+  top:55px;
+  left:55px;
+  box-shadow:0 0 20px #ffd166;
+}
+
+.tap-text{
+  margin-top:12px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+.hidden-msg{
+  margin-top:18px;
+  font-size:15px;
+  display:none;
+  animation:fadeUp 1s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>Hey Giovanna 🎄</h1>
+    <p>
+      I know life asks a lot from you.  
+      You give, care, and keep going…  
+      even when no one notices.
+      <br><br>
+      But your effort matters.  
+      **You matter.**
+    </p>
+    <button onclick="next()">Next ✨</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h1>You are special 💫</h1>
+    <p>
+      Taking responsibility so young.  
+      Caring for siblings.  
+      Carrying strength quietly.
+      <br><br>
+      Giovanna, you deserve gentleness too.
+    </p>
+    <button onclick="next()">Your gift 🎁</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h1>Merry Christmas 🌷</h1>
+    <p>
+      This flower blooms just for you.  
+      Because even the strongest hearts  
+      deserve something soft.
+    </p>
+
+    <div class="flower-box" onclick="bloom()">
+      <div class="stem"></div>
+
+      <div class="flower" id="flower">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="center"></div>
+      </div>
+
+      <div class="tap-text">🌸 Tap the flower</div>
+    </div>
+
+    <div class="hidden-msg" id="msg">
+      You are seen.  
+      You are loved.  
+      And you are doing enough 🤍
+    </div>
+  </div>
+
+</div>
+
+<script>
+let i=0;
+const slides=document.querySelectorAll(".slide");
+
+function next(){
+  slides[i].classList.remove("active");
+  i++;
+  slides[i].classList.add("active");
+}
+
+function bloom(){
+  document.getElementById("flower").parentElement.classList.add("bloom");
+  document.getElementById("msg").style.display="block";
+}
+
+/* Snow */
+for(let s=0;s<45;s++){
+  let snow=document.createElement("div");
+  snow.className="snow";
+  snow.innerHTML="❄";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.fontSize=10+Math.random()*16+"px";
+  snow.style.animationDuration=6+Math.random()*6+"s";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
